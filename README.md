@@ -183,5 +183,3 @@ chmod +x Ejercicio17.sh
 ```
 
 `install` se ejecuta solo la primera vez. En el instalador de Android-x86 se elige Installation, luego Create/Modify partitions, GPT: No, New, Primary, Bootable, Write (yes) y Quit; después se selecciona `sda1`, se formatea como ext4, se instala GRUB, se deja /system como lectura y escritura y se hace Reboot. Una vez instalado, el archivo `android.qcow2` conserva el sistema y se usa `run` para abrirlo. Se necesita acceso a `/dev/kvm` (el script ajusta el permiso con `sudo`) y soporte gráfico de WSLg para mostrar la ventana de la máquina virtual. La ISO (unos 900 MB) y el disco virtual no se suben al repositorio.
-
-La primera ejecución inicia el instalador de Windows XP desde la imagen ISO. Se debe seguir el asistente de instalación y seleccionar el disco virtual creado. Una vez instalado el sistema, el archivo `windowsxp.qcow2` conserva el disco duro virtual y la información del sistema operativo. Para ejecutar el ejercicio se necesita tener QEMU instalado, la ISO en el mismo directorio que el script y soporte gráfico de WSLg para mostrar la ventana de la máquina virtual.
