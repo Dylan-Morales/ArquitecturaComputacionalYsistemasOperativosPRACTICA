@@ -28,7 +28,7 @@ Repositorio modelo del grupo para los códigos y prácticas de la materia en Lin
 | **15** | `Ejercicio15.sh` | Dylan Ariel Morales Su | Subido |
 | **16** | `Ejercicio16.sh` | Abner Andre Ayllon Antezana | Subido |
 | **17** | `Ejercicio17.sh` | Alejandro García Salazar | Subido |
-| **18** | `Ejercicio18.sh` / `macOS-Simple-KVM` | Dylan Ariel Morales Su | En progreso |
+| **18** | `Ejercicio18.sh` | Dylan Ariel Morales Su | Terminado |
 
 ## Cómo ejecutar el Ejercicio 1 (Procesos padre e hijos)
 
@@ -174,11 +174,7 @@ chmod +x Ejercicio17.sh
 
 `install` se ejecuta solo la primera vez. En el instalador de Android-x86 se elige Installation, luego Create/Modify partitions, GPT: No, New, Primary, Bootable, Write (yes) y Quit; después se selecciona `sda1`, se formatea como ext4, se instala GRUB, se deja /system como lectura y escritura y se hace Reboot. Una vez instalado, el archivo `android.qcow2` conserva el sistema y se usa `run` para abrirlo. Se necesita acceso a `/dev/kvm` (el script ajusta el permiso con `sudo`) y soporte gráfico de WSLg para mostrar la ventana de la máquina virtual. La ISO (unos 900 MB) y el disco virtual no se suben al repositorio.
 
-## Cómo ejecutar el Ejercicio 18 (Virtualización de macOS con KVM y QEMU)
-
-**Descripción:** configura y arranca una máquina virtual de macOS en Ubuntu usando KVM/QEMU a partir de `macOS-Simple-KVM`, descargando la imagen base con `jumpstart.sh`, creando un disco virtual en formato `qcow2` (`MyDisk.qcow2`) y ajustando permisos de acceso a `/dev/kvm` y parámetros en `basic.sh`.
+## Cómo ejecutar el Ejercicio 18
 
 chmod +x Ejercicio18.sh
 ./Ejercicio18.sh
-
-Si lo ejecutaste paso a paso con `macOS-Simple-KVM`, los comandos principales fueron `./jumpstart.sh`, `qemu-img create -f qcow2 MyDisk.qcow2 40G` y `./basic.sh` (previo ajuste de permisos en `/dev/kvm`).
