@@ -28,7 +28,7 @@ Repositorio modelo del grupo para los códigos y prácticas de la materia en Lin
 | **15** | `Ejercicio15.sh` | Dylan Ariel Morales Su | Subido |
 | **16** | `Ejercicio16.sh` | Abner Andre Ayllon Antezana | Subido |
 | **17** | `Ejercicio17.sh` | Alejandro García Salazar | Subido |
-| **18** | `Ejercicio18.sh` | Dylan Ariel Morales Su | Terminado |
+| **18** | `Ejercicio18.sh` | Dylan Ariel Morales Su | Subido |
 
 ## Cómo ejecutar el Ejercicio 1 (Procesos padre e hijos)
 
@@ -168,13 +168,4 @@ La primera ejecución inicia el instalador de Windows XP desde la imagen ISO. Se
 
 **Descripción:** utiliza QEMU para crear y ejecutar una máquina virtual de Android-x86 9.0-r2 (Android 9) dentro de Ubuntu en WSL. El script tiene dos modos: `install` instala QEMU, descarga la ISO de Android-x86 si todavía no existe, crea un disco virtual de 16 GB en formato QCOW2 e inicia el instalador; `run` arranca el Android ya instalado. La máquina virtual usa 3 GB de memoria RAM, dos procesadores, gráficos QXL y un tablet USB para que el mouse funcione bien dentro de la ventana. La ISO y el disco virtual se guardan en `~/android`.
 
-chmod +x Ejercicio17.sh
-./Ejercicio17.sh install
-./Ejercicio17.sh run
-
-`install` se ejecuta solo la primera vez. En el instalador de Android-x86 se elige Installation, luego Create/Modify partitions, GPT: No, New, Primary, Bootable, Write (yes) y Quit; después se selecciona `sda1`, se formatea como ext4, se instala GRUB, se deja /system como lectura y escritura y se hace Reboot. Una vez instalado, el archivo `android.qcow2` conserva el sistema y se usa `run` para abrirlo. Se necesita acceso a `/dev/kvm` (el script ajusta el permiso con `sudo`) y soporte gráfico de WSLg para mostrar la ventana de la máquina virtual. La ISO (unos 900 MB) y el disco virtual no se suben al repositorio.
-
-## Cómo ejecutar el Ejercicio 18
-
-chmod +x Ejercicio18.sh
-./Ejercicio18.sh
+chmod +
