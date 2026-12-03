@@ -26,7 +26,8 @@ Repositorio modelo del grupo para los códigos y prácticas de la materia en Lin
 | **13** | `ejercicio_13.sh` | Dylan Ariel Morales Su | Subido |
 | **14–15** | — | — | — |
 | **16** | `Ejercicio16.sh` | Abner Andre Ayllon Antezana | Subido |
-| **17–18** | — | — | — |
+| **17** | `Ejercicio17.sh` | Alejandro García Salazar | Subido |
+| **18** | — | — | — |
 
 ## Cómo ejecutar el Ejercicio 1 (Procesos padre e hijos)
 
