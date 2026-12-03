@@ -24,7 +24,9 @@ Repositorio modelo del grupo para los códigos y prácticas de la materia en Lin
 | **11** | `Ejercicio11.sh` | Abner Andre Ayllon Antezana | Subido |
 | **12** | `Ejercicio12.sh` | Abner Andre Ayllon Antezana | Subido |
 | **13** | `ejercicio_13.sh` | Dylan Ariel Morales Su | Subido |
-| **14–18** | — | — | — |
+| **14–15** | — | — | — |
+| **16** | `Ejercicio16.sh` | Abner Andre Ayllon Antezana | Subido |
+| **17–18** | — | — | — |
 
 ## Cómo ejecutar el Ejercicio 1 (Procesos padre e hijos)
 
@@ -158,3 +160,14 @@ Requiere `sudo` y debe ejecutarse en el sistema de archivos de Linux, no en `/mn
 chmod +x ejercicio_13.sh
 ./ejercicio_13.sh 8.8.8.8
 ```
+
+## Cómo ejecutar el Ejercicio 16 (Virtualización de Windows XP con QEMU)
+
+**Descripción:** utiliza QEMU para crear y ejecutar una máquina virtual de Windows XP SP3 dentro de Ubuntu en WSL. El script comprueba que QEMU esté instalado y que la imagen ISO `Windows_XP_SP3.ISO.iso` se encuentre en el mismo directorio. Si el disco virtual todavía no existe, lo crea con un tamaño de 20 GB en formato QCOW2. Después inicia la máquina virtual con 1 GB de memoria RAM, un procesador, BIOS tradicional, gráficos Cirrus y una tarjeta de red RTL8139.
+
+```bash
+chmod +x Ejercicio16.sh
+./Ejercicio16.sh
+```
+
+La primera ejecución inicia el instalador de Windows XP desde la imagen ISO. Se debe seguir el asistente de instalación y seleccionar el disco virtual creado. Una vez instalado el sistema, el archivo `windowsxp.qcow2` conserva el disco duro virtual y la información del sistema operativo. Para ejecutar el ejercicio se necesita tener QEMU instalado, la ISO en el mismo directorio que el script y soporte gráfico de WSLg para mostrar la ventana de la máquina virtual.
