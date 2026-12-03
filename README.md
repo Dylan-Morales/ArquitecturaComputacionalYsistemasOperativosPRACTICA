@@ -11,7 +11,12 @@ Repositorio modelo del grupo para los códigos y prácticas de la materia en Lin
 
 | Ejercicio | Archivo / Carpeta | Responsable | Estado |
 | :--- | :--- | :--- | :--- |
-| **1–6** | — | — | — |
+| **1** | `Ejercicio1.c` | Alejandro García Salazar | Subido |
+| **2** | `Ejercicio2.c` | Alejandro García Salazar | Subido |
+| **3** | `Ejercicio3.c` | Alejandro García Salazar | Subido |
+| **4** | `Ejercicio4.c` | Alejandro García Salazar | Subido |
+| **5** | `Ejercicio5.c` | Alejandro García Salazar | Subido |
+| **6** | `Ejercicio6.c` | Alejandro García Salazar | Subido |
 | **7** | `Ejercicio7.c` | Abner Andre Ayllon Antezana | Subido |
 | **8** | `Ejercicio8.c` | Abner Andre Ayllon Antezana | Subido |
 | **9** | `Ejercicio9.c` | Abner Andre Ayllon Antezana | Subido |
@@ -20,6 +25,68 @@ Repositorio modelo del grupo para los códigos y prácticas de la materia en Lin
 | **12** | `Ejercicio12.sh` | Abner Andre Ayllon Antezana | Subido |
 | **13** | `ejercicio_13.sh` | Dylan Ariel Morales Su | Subido |
 | **14–18** | — | — | — |
+
+## Cómo ejecutar el Ejercicio 1 (Procesos padre e hijos)
+
+**Descripción:** un proceso padre crea tres procesos hijos con `fork()`. Cada hijo imprime su propio PID y el de su padre, duerme un tiempo aleatorio entre 1 y 3 segundos y termina con un código de salida distinto (10, 20 y 30). El padre espera a todos con `wait()` e imprime el orden en que finalizaron junto con su código de salida.
+
+```bash
+gcc -Wall -Wextra Ejercicio1.c -o Ejercicio1
+./Ejercicio1
+```
+
+El orden de finalización cambia entre ejecuciones, porque depende del tiempo aleatorio que duerme cada hijo.
+
+## Cómo ejecutar el Ejercicio 2 (Tuberías)
+
+**Descripción:** un proceso padre genera un arreglo de 10 números enteros aleatorios y los envía a un proceso hijo a través de una tubería (`pipe`). El hijo lee los números, calcula el promedio y lo devuelve al padre por una segunda tubería. Finalmente el padre imprime el resultado recibido.
+
+```bash
+gcc -Wall -Wextra Ejercicio2.c -o Ejercicio2
+./Ejercicio2
+```
+
+## Cómo ejecutar el Ejercicio 3 (Números primos con hilos y mutex)
+
+**Descripción:** genera 10 millones de números enteros aleatorios (entre 1 y 10 millones) y cuenta cuántos son primos usando cuatro hilos, cada uno encargado de una cuarta parte del arreglo. Cada hilo cuenta sus primos en una variable local y luego los suma al contador global dentro de una sección crítica protegida con un mutex.
+
+```bash
+gcc -Wall -Wextra -pthread -O2 Ejercicio3.c -o Ejercicio3
+./Ejercicio3
+```
+
+Opcionalmente se puede indicar una semilla (`./Ejercicio3 42`) para obtener siempre el mismo resultado. Puede tardar unos segundos en terminar.
+
+## Cómo ejecutar el Ejercicio 4 (Estacionamiento con semáforo)
+
+**Descripción:** simula un estacionamiento de tres plazas al que intentan entrar ocho autos (hilos) al mismo tiempo. Un semáforo iniciado en 3 controla el acceso: cuando un auto logra entrar imprime `Auto X estacionado`, espera dos segundos y al salir imprime `Auto X saliendo` y libera la plaza.
+
+```bash
+gcc -Wall -Wextra -pthread Ejercicio4.c -o Ejercicio4
+./Ejercicio4
+```
+
+## Cómo ejecutar el Ejercicio 5 (fork y exec)
+
+**Descripción:** crea cuatro procesos con `fork()`. El primero imprime `proceso 1` y los otros tres llaman a `execlp` para ejecutar `ls -l`, `touch texto.txt` y `cat` del propio archivo `.c` del programa. El padre espera a cada hijo antes de crear el siguiente para que la salida salga en orden.
+
+```bash
+gcc -Wall -Wextra Ejercicio5.c -o Ejercicio5
+./Ejercicio5
+```
+
+Debe ejecutarse desde la carpeta donde está `Ejercicio5.c`, ya que `cat` busca el archivo por su nombre. Crea el archivo `texto.txt`, que aparece en el listado de `ls -l` a partir de la segunda ejecución.
+
+## Cómo ejecutar el Ejercicio 6 (Cálculo de pi con la serie de Leibniz)
+
+**Descripción:** calcula una aproximación de π con la serie de Leibniz (arcotangente de 1): π/4 = 1 - 1/3 + 1/5 - 1/7 + ... Reparte mil millones de términos entre cuatro hilos; cada hilo guarda su suma parcial y el programa principal las suma, multiplica por 4 y compara el resultado con el valor real de π.
+
+```bash
+gcc -Wall -Wextra -pthread -O2 Ejercicio6.c -o Ejercicio6 -lm
+./Ejercicio6
+```
+
+Opcionalmente se puede indicar la cantidad de términos (`./Ejercicio6 100000000`). Requiere `-lm` para enlazar la librería matemática.
 
 ## Cómo ejecutar el Ejercicio 7 (Procesos e hilos)
 
